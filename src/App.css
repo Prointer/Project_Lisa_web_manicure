@@ -126,8 +126,8 @@
 
 .background-text {
   position: absolute;
-  top: 50%;
-  left: 0;
+  top: 75%;
+  left: 70px;
   transform: translateY(-50%) rotate(-90deg);
   transform-origin: left center;
   font-size: clamp(3rem, 8vw, 12rem);
