@@ -1,17 +1,14 @@
-import { useState } from 'react'
 import './App.css'
 import Header from './sections/Header'
-
+import HeroSection from './sections/HeroSection'
 
 function App() {
-  const [showModal, setShowModal] = useState<boolean>(false);
-  const toggleModal = (): void => setShowModal(!showModal);
-
   return (
     <>
       <Header />
+      <HeroSection />
     </>
-  )
+  );
 }
 
-export default App
+export default App;
