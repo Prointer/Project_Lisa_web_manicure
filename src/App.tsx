@@ -5,6 +5,7 @@ import ServicesSection from './sections/ServicesSection'
 
 import OfferSection from './sections/OfferSection';
 import ArtistsSection from './sections/ArtistsSection';
+import Footer from './sections/Footer';
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
       <ServicesSection />
       <OfferSection />
       <ArtistsSection />
+      <Footer />
     </>
   );
 }
