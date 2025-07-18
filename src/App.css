@@ -219,3 +219,78 @@
   font-size: 1.2rem;
   font-weight: 600;
 }
+
+.offer-section {
+  background-color: #fefaf7;
+  padding: 4rem 2.5rem;
+  text-align: center;
+}
+
+.offer-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.offer-section > p {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 3rem;
+}
+
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.offer-card {
+  padding: 2rem;
+}
+
+.offer-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.offer-card p {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.offer-card a {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #333;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.2rem;
+  transition: all 0.25s ease;
+}
+
+.offer-card a:hover {
+  color: #f0a;
+  border-bottom-color: #f0a;
+}
+
+.visual-row {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.visual-row img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
