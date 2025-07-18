@@ -95,33 +95,33 @@
 }
 .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr); /* Можно 2 или 3 */
-  grid-auto-rows: 100px;
-  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
   padding: 2rem;
   z-index: 2;
 }
 
-.portfolio-grid img {
+.portfolio-grid .grid-item {
   width: 100%;
   height: 100%;
-  object-fit: cover;
   border-radius: 16px;
+  overflow: hidden;
   box-shadow: 0 6px 12px rgba(0,0,0,0.1);
   transition: transform 0.3s ease;
 }
 
-.portfolio-grid img:hover {
+.portfolio-grid .grid-item:hover {
   transform: scale(1.03);
 }
 
-/* Миксуем размеры  */
-.portfolio-grid img:nth-child(2n) {
-  grid-row: span 2;
+.portfolio-grid .grid-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.portfolio-grid img:nth-child(3n) {
-  grid-column: span 2;
+.portfolio-grid .grid-item:nth-child(2n) {
+  margin-top: 20px;
 }
 
 .background-text {
@@ -187,4 +187,35 @@
     grid-column: span 1;
     grid-row: span 1;
   }
+}
+
+.services-section {
+  padding: 4rem 2.5rem;
+  text-align: center;
+}
+
+.services-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.service-card {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.service-card h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
 }
