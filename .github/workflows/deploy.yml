@@ -30,7 +30,7 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           port: ${{ secrets.PORT }}
           script: |
-            find /domains/la-nails-studio.pl/public_html -mindepth 1 \
+            find ${{ secrets.REMOTE_DIR }} -mindepth 1 \
               ! -name 'cgi-bin' \
               ! -name '.htaccess' \
               -exec rm -rf {} +
