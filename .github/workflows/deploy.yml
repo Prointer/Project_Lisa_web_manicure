@@ -22,6 +22,19 @@ jobs:
           npm install
           npm run build
 
+      - name: Clean up public_html (safe)
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.PORT }}
+          script: |
+            find /domains/la-nails-studio.pl/public_html -mindepth 1 \
+              ! -name 'cgi-bin' \
+              ! -name '.htaccess' \
+              -exec rm -rf {} +
+
       - name: Copy files via SCP
         uses: appleboy/scp-action@v0.1.4
         with:
