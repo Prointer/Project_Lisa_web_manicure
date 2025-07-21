@@ -14,11 +14,15 @@ const HeroSection: React.FC = () => {
       <div className="hero-right">
         <div className="background-text">NAILS</div>
           <div className="portfolio-grid">
-            <div className="grid-item"><img src="/hero_img1.png" /></div>
-            <div className="grid-item"><img src="/hero_img2.png" /></div>
-            <div className="grid-item"><img src="/hero_img3.png" /></div>
-            <div className="grid-item"><img src="/hero_img4.png" /></div>
-            <div className="grid-item"><img src="/hero_img5.png" /></div>
+            <div className="grid-item"><img src="/hero_img1.png" alt='nails' /></div>
+            <div className="grid-item"><img src="/hero_img2.png" alt='nails' /></div>
+            <div className="grid-item"><img src="/hero_img3.png" alt='nails' /></div>
+            <div className="grid-item"><img src="/hero_img4.png" alt='nails' /></div>
+            <div className="grid-item"><img src="/hero_img5.png" alt='nails' /></div>
+            <div className="grid-item"><img src="/hero_img1.png" alt='nails' /></div>
+            <div className="grid-item"><img src="/hero_img2.png" alt='nails' /></div>
+            <div className="grid-item"><img src="/hero_img3.png" alt='nails' /></div>
+            <div className="grid-item"><img src="/hero_img4.png" alt='nails' /></div>
           </div>
       </div>
     </section>
