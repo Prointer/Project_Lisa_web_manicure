@@ -5,10 +5,10 @@ const Footer: React.FC = () => {
     <footer className="footer-section reveal delay-5">
       <div className="footer-content">
         <div className="contact-info">
-          <h2>How to find us?</h2>
-          <p>Passionate professionals dedicated to creating beaty in every detail.</p>
+          <h2>Znajdź nas łatwo i szybko</h2>
+          <p>Z pasją i precyzją troszczymy się o Twoje dłonie.</p>
           <ul>
-            <li>📍Ząbki, Poland</li>
+            <li>📍LA Studio Nails, Powstańców 6A, 05-091 Ząbki</li>
             <li>
               <a href="tel:+48452206571">☎️ +48 452 206 571</a>
             </li>

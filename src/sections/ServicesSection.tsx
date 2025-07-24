@@ -62,8 +62,8 @@ const ServicesSection: React.FC = () => {
   return (
     <section className="services-section reveal delay-2">
   <div className="services-content">
-    <h2>Our Services</h2>
-    <h3>Our services are designed for everyone — women and men alike.</h3>
+    <h2>Zabiegi dla Ciebie</h2>
+    <h3>Styl i pielęgnacja — dla każdego, bez wyjątku.</h3>
     <div className="services-grid">
       {services.map((service, index) => (
         <ServicesCard
