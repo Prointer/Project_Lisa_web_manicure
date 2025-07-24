@@ -11,10 +11,27 @@ const Header: React.FC<HeaderProps> = ({}) => {
       </div>
       <div className="header-nav">
         <div className="social-links">
-          <svg width="24px" height="24px" stroke-width="1.5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" color="#000000"><path d="M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M3 16V8C3 5.23858 5.23858 3 8 3H16C18.7614 3 21 5.23858 21 8V16C21 18.7614 18.7614 21 16 21H8C5.23858 21 3 18.7614 3 16Z" stroke="#000000" stroke-width="1.5"></path><path d="M17.5 6.51L17.51 6.49889" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-        <a href="https://www.instagram.com/la_studio_nails_" target="_blank" rel="noopener noreferrer">
-          @la_studio_nails_
-        </a>
+          <a
+  href="https://www.instagram.com/la_studio_nails_/"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="button-insta"
+>
+  <span className="text">Instagram</span>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path
+      fill="currentColor"
+      d="M7 2C4.243 2 2 4.243 2 7v10c0 2.757 2.243 5 5 5h10c2.757 
+         0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm0 2h10c1.654 
+         0 3 1.346 3 3v10c0 1.654-1.346 3-3 
+         3H7c-1.654 0-3-1.346-3-3V7c0-1.654 
+         1.346-3 3-3zm5 3a5 5 0 100 10 5 5 
+         0 000-10zm0 2a3 3 0 110 6 3 3 
+         0 010-6zm4.5-.5a1.5 1.5 0 11-3 
+         0 1.5 1.5 0 013 0z"
+    />
+  </svg>
+</a>
         </div>
         <div className="header-button">
           <Button onClick={() => window.open('https://booksy.com/pl-pl/220870_la-studio-nails_paznokcie_4224_zabki#ba_s=dl_1', '_blank')}>

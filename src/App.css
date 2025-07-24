@@ -1,5 +1,13 @@
 body{
   margin: 0;
+  font-family: 'Mulish', sans-serif;
+  font-weight: 400;
+  color: #1b1b1b;
+}
+h1,h2,h3{
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  letter-spacing: 0.5px;
 }
 .header-container {
   display: flex;
@@ -24,9 +32,51 @@ body{
   align-items: center;
   gap:0.5rem;
   padding: 10px 5px 10px 5px;
-  border: 1px solid #333;
-  border-radius: 4px;
 }
+.button-insta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5em 1em;
+  font-size: 17px;
+  font-family: 'Inter', sans-serif;
+  border: none;
+  border-radius: 0.5em;
+  background: linear-gradient(135deg, #e1306c, #bc2a8d); /* градиент */
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 6px 12px rgba(188, 42, 141, 0.35); /* премиум-тень */
+  transition: all 0.4s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.button-insta .text {
+  position: relative;
+  z-index: 1;
+  transition: 0.3s ease;
+}
+
+.button-insta svg {
+  height: 1.2em;
+  margin-left: 0.5em;
+  fill: white;
+  opacity: 0.8;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Hover-эффекты */
+.button-insta:hover {
+  box-shadow: 0 8px 18px rgba(188, 42, 141, 0.45);
+  transform: translateY(-2px);
+}
+
+.button-insta:hover svg {
+  transform: scale(1.1);
+  opacity: 1;
+}
+
 .header-nav {
   display: flex;
   align-items: center;
@@ -62,10 +112,12 @@ body{
   font-family: 'Inter', sans-serif;
   font-weight: 500;
   font-size: 16px;
-  transition: color 0.25s ease;
+  transition: color 0.35s ease, transform 0.35s ease;
   z-index: 1;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* лёгкая тень в обычном состоянии */
 }
 
+/* Градиентная заливка под текстом */
 .button::before {
   content: "";
   position: absolute;
@@ -73,21 +125,23 @@ body{
   top: 0;
   width: 100%;
   height: 100%;
-  background-color: #ecb9ff; /* цвет заливки */
-  border: 1px solid #ecb9ff;
+  background: linear-gradient(135deg, #e1306c, #bc2a8d); /* градиент */
   transform: translateX(-100%);
-  transition: transform 0.3s ease;
+  transition: transform 0.4s ease;
   z-index: -1;
 }
 
+/* Анимация при ховере */
 .button:hover::before {
   transform: translateX(0);
 }
 
+/* Текст становится белым, кнопка чуть "приподнимается" */
 .button:hover {
-  color: white;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(188, 42, 141, 0.3); /* тень при наведении */
 }
-
 .hero-section {
   display: flex;
   min-height: 100vh;
@@ -101,7 +155,7 @@ body{
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  padding: 2rem 3rem;
+  padding: 2rem 6rem;
   text-align: left;
   position: relative;
 }
@@ -134,14 +188,14 @@ body{
   justify-content: center;
   align-items: center;
   overflow: hidden;
+  padding-left: 6rem;
 }
 
 .portfolio-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  padding: 2rem 2rem 2rem 30px;
-  max-width: 100%;
+  gap: 0.5rem;
+  max-width: 80%;
   margin: 0 auto;
 }
 
@@ -239,8 +293,28 @@ body{
 }
 
 .services-section {
-  padding: 4rem 2.5rem;
+  padding: 4rem 2.5rem 16rem;
   text-align: center;
+  position: relative;
+  overflow: hidden;
+  background-color: #ffe0d3;
+}
+.services-section::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1600px;
+  height: 400px;
+  background-image: url('/bg-tools.png'); /* путь к новому изображению */
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: contain;
+  opacity: 0.95;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .services-section h2 {
@@ -258,6 +332,7 @@ body{
   gap: 2rem;
 }
 
+
 .service-card {
   padding: 2rem;
   display: flex;
@@ -273,9 +348,28 @@ body{
 }
 
 .offer-section {
-  background-color: #fefaf7;
-  padding: 4rem 2.5rem;
+  background-color: #fceef2;
+  padding: 4rem 2.5rem 16rem;
   text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.offer-section::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 33%;
+  max-width: 1600px;
+  height: 400px;
+  background-image: url('/bg-offer.png'); /* путь к новому изображению */
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: contain;
+  opacity: 0.95;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .offer-section h2 {
@@ -347,6 +441,7 @@ body{
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
+/* СЕКЦИЯ В ЦЕЛОМ */
 .artists-section {
   background-color: #fffaf8;
   padding: 4rem 2.5rem;
@@ -366,19 +461,28 @@ body{
   margin-bottom: 3rem;
 }
 
+/* СЕТКА */
 .artists-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
 }
 
+/* КАРТОЧКА СТИЛИСТКИ */
 .artist-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
 }
 
+/* ФОТО СТИЛИСТКИ */
 .artist-card img {
   width: 150px;
   height: 150px;
@@ -392,16 +496,83 @@ body{
   transform: scale(1.05);
 }
 
+/* ИМЯ */
 .artist-card h3 {
   font-family: 'Playfair Display', serif;
   font-size: 1.5rem;
   margin-top: 1rem;
 }
 
+/* ОПИСАНИЕ */
 .artist-card p {
   font-family: 'Inter', sans-serif;
   font-size: 1rem;
   color: #666;
+}
+
+/* КНОПКА "Zapisz się" */
+.book-btn {
+  font-family: 'Inter', sans-serif;
+  padding: 0.6rem 1.2rem;
+  background-color: #ff4388;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+
+}
+
+.book-btn:hover {
+  background-color: #ff2378;
+  box-shadow: 0 4px 12px rgba(203, 11, 187, 0.494);
+}
+
+/* ИКОНКА INSTAGRAM */
+.instagram-icon {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background-color: #fff;
+  border-radius: 50%;
+  padding: 6px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+  transition: all 0.3 ease;
+  transition: transform 0.3s ease;
+  animation: float 3s ease-in-out infinite;
+  z-index: 2;
+}
+
+.instagram-icon:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(203, 11, 187, 0.494);
+}
+
+/* САМА SVG-ИКОНКА */
+.floating-icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+/* АНИМАЦИЯ ПАРЕНИЯ */
+@keyframes float {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(-40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  will-change: opacity, transform;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @media (max-width: 768px) {
@@ -462,17 +633,7 @@ body{
 }
 
 @media (max-width: 768px) {
-   .portfolio-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    padding: 2rem 1rem;
-  }
+}
+@media (min-width: 768px) and (max-width: 1023px){
 
-  .grid-item:nth-child(3n + 1),
-  .grid-item:nth-child(3n) {
-    transform: none;
-  }
-  .footer-content {
-    grid-template-columns: 1fr;
-  }
 }

@@ -2,7 +2,7 @@ import React from "react"
 
 const Footer: React.FC = () => {
   return (
-    <footer className="footer-section">
+    <footer className="footer-section reveal delay-5">
       <div className="footer-content">
         <div className="contact-info">
           <h2>How to find us?</h2>
