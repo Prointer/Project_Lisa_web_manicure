@@ -1,15 +1,16 @@
-import React from "react";
+import React from "react"
 
 const Footer: React.FC = () => {
   return (
-    <footer className="footer-section">
+    <footer className="footer-section reveal delay-5">
       <div className="footer-content">
         <div className="contact-info">
           <h2>How to find us?</h2>
+          <p>Passionate professionals dedicated to creating beaty in every detail.</p>
           <ul>
-            <li>📍 Ząbki, Poland</li>
+            <li>📍Ząbki, Poland</li>
             <li>
-              <a href="tel:+48123456789">☎️ +48 123 456 789</a>
+              <a href="tel:+48452206571">☎️ +48 452 206 571</a>
             </li>
             <li>
               <a href="mailto:manager@la-nails-studio.pl">
