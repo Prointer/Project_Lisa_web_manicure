@@ -93,6 +93,22 @@ h1,h2,h3{
 .header-nav a:hover{
   color:rgb(255, 190, 233);
 }
+
+
+.burger-menu {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.burger-line {
+  width: 25px;
+  height: 3px;
+  background-color: #333;
+}
+
+
 .header-nav a {
   text-decoration: none;
   color: #222;
@@ -261,6 +277,25 @@ h1,h2,h3{
 }
 
 @media (max-width: 768px) {
+  .header-nav {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background-color: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+
+  .header-nav.open {
+    display: flex;
+  }
+
+  .burger-menu {
+    display: flex;
+  }
+
   .hero-section {
     flex-direction: column;
   }
@@ -270,6 +305,15 @@ h1,h2,h3{
     min-height: 50vh;
     align-items: center;
     text-align: center;
+    padding: 2rem 1rem;
+  }
+
+  .hero-left h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-left p {
+    font-size: 1rem;
   }
 
   .hero-left {
@@ -279,11 +323,13 @@ h1,h2,h3{
   .background-text {
     left: 50%;
     transform: translate(-50%, -50%);
-    font-size: 4rem;
+    font-size: 3rem;
   }
    .portfolio-grid {
     grid-template-columns: 1fr 1fr;
     grid-auto-rows: 120px;
+    gap: 1rem;
+    padding: 1rem;
   }
 
   .portfolio-grid img:nth-child(2n),
@@ -331,6 +377,55 @@ h1,h2,h3{
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 2rem;
+}
+
+
+@media (max-width: 768px) {
+  .services-section {
+    padding: 3rem 1rem;
+  }
+}
+
+/* Tablets */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .offer-section {
+    padding: 4rem 2rem;
+  }
+}
+
+/* Laptops */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .offer-section {
+    padding: 4rem 3rem;
+  }
+}
+
+/* Large Screens */
+@media (min-width: 1441px) {
+  .offer-section {
+    padding: 5rem 4rem;
+  }
+}
+
+/* Tablets */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .services-section {
+    padding: 4rem 2rem;
+  }
+}
+
+/* Laptops */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .services-section {
+    padding: 4rem 3rem;
+  }
+}
+
+/* Large Screens */
+@media (min-width: 1441px) {
+  .services-section {
+    padding: 5rem 4rem;
+  }
 }
 
 
@@ -392,6 +487,12 @@ h1,h2,h3{
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 2rem;
   margin-bottom: 4rem;
+}
+
+@media (max-width: 768px) {
+  .offer-section {
+    padding: 3rem 1rem;
+  }
 }
 
 .offer-card {
@@ -580,6 +681,71 @@ h1,h2,h3{
   .artists-grid {
     grid-template-columns: 1fr;
   }
+  .artists-section {
+    padding: 3rem 1rem;
+  }
+}
+
+/* Tablets */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .artists-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .artists-section {
+    padding: 4rem 2rem;
+  }
+}
+
+/* Laptops */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .artists-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .artists-section {
+    padding: 4rem 3rem;
+  }
+}
+
+/* Large Screens */
+@media (min-width: 1441px) {
+  .artists-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+  }
+  .artists-section {
+    padding: 5rem 4rem;
+  }
+}
+
+/* Tablets */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hero-left h1 {
+    font-size: 3rem;
+  }
+  .portfolio-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Laptops */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .hero-left h1 {
+    font-size: 3.5rem;
+  }
+}
+
+/* Large Screens */
+@media (min-width: 1441px) {
+  .hero-left h1 {
+    font-size: 4.5rem;
+  }
+  .hero-left p {
+    font-size: 1.2rem;
+    max-width: 500px;
+  }
+  .portfolio-grid {
+    gap: 2rem;
+  }
 }
 .header-button{
   margin-left: 0rem;
@@ -634,6 +800,43 @@ h1,h2,h3{
 }
 
 @media (max-width: 768px) {
+   .portfolio-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 2rem 1rem;
+  }
+
+  .grid-item:nth-child(3n + 1),
+  .grid-item:nth-child(3n) {
+    transform: none;
+  }
+  .footer-content {
+    grid-template-columns: 1fr;
+  }
+  .footer-section {
+    padding: 3rem 1rem;
+  }
+}
+
+/* Tablets */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .footer-section {
+    padding: 4rem 2rem;
+  }
+}
+
+/* Laptops */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .footer-section {
+    padding: 4rem 3rem;
+  }
+}
+
+/* Large Screens */
+@media (min-width: 1441px) {
+  .footer-section {
+    padding: 5rem 4rem;
+  }
 }
 @media (min-width: 768px) and (max-width: 1023px){
 
