@@ -41,6 +41,12 @@
   --line: rgba(44, 10, 24, 0.22);
   --gutter: max(clamp(1.25rem, 4vw, 4rem), calc((100vw - 1600px) / 2));
   --section: clamp(3.25rem, 8vw, 8rem);
+  /* one motion for the whole page */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --fast: 0.25s;
+  --slow: 0.7s;
+  --reveal-shift: 28px;
+  --radius: 1.1rem;
 }
 
 *,
@@ -54,6 +60,18 @@
 html {
   color-scheme: light;
   background: var(--wine);
+  /* the scrollbar keeps its place while the photo window locks the page */
+  scrollbar-gutter: stable;
+}
+
+html:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -82,7 +100,7 @@ img {
 
 section[id],
 footer[id] {
-  scroll-margin-top: 72px;
+  scroll-margin-top: 4.75rem;
 }
 
 h1,
@@ -133,7 +151,10 @@ h3 {
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+  transition:
+    background-color var(--fast) var(--ease),
+    color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease);
 }
 
 .button:hover {
@@ -168,7 +189,7 @@ h3 {
   gap: 1rem 2rem;
   padding: 0.9rem var(--gutter);
   color: var(--cream);
-  transition: background-color 0.3s;
+  transition: background-color var(--fast) var(--ease);
 }
 
 .header.is-scrolled {
@@ -226,7 +247,7 @@ h3 {
   padding: 4.5rem var(--gutter) 2rem;
   overflow-y: auto;
   background: var(--wine);
-  animation: menu-in 0.3s ease-out;
+  animation: menu-in var(--fast) var(--ease);
 }
 
 .mobile-menu nav {
@@ -299,7 +320,7 @@ h3 {
   height: 100%;
   object-fit: cover;
   object-position: 50% 42%;
-  animation: settle 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: settle 2.4s var(--ease) both;
 }
 
 .hero-photo::after {
@@ -320,7 +341,7 @@ h3 {
 
 .hero-section h1 span {
   display: block;
-  animation: rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: rise 1.1s var(--ease) both;
 }
 
 .hero-section h1 .hero-small {
@@ -408,11 +429,6 @@ h3 {
   letter-spacing: -0.025em;
 }
 
-.price-group p {
-  max-width: 24rem;
-  margin-top: 0.75rem;
-}
-
 .price-list li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 7.5rem 6.5rem;
@@ -459,26 +475,31 @@ h3 {
 
 /* Works */
 .gallery-section {
-  padding: var(--section) var(--gutter);
-  background: var(--wine);
-  color: var(--cream);
+  --shadow: color-mix(in srgb, var(--wine) 16%, transparent);
+  --shadow-lifted: color-mix(in srgb, var(--wine) 30%, transparent);
+  padding: clamp(3.25rem, 6vw, 6rem) var(--gutter);
+  background: color-mix(in srgb, var(--rose) 36%, var(--cream));
+  text-align: center;
 }
 
 .gallery-section h2 .script {
   font-size: 1.15em;
+  color: var(--wine-soft);
 }
 
 .gallery-filters {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.5rem;
   margin-top: 1.5rem;
 }
 
 .gallery-filters button {
   min-height: 44px;
-  padding: 0 1.1rem;
-  border: 1px solid currentColor;
+  padding: 0 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
   background: none;
   color: inherit;
   font: inherit;
@@ -486,47 +507,199 @@ h3 {
 }
 
 .gallery-filters button[aria-pressed="true"] {
-  border-color: var(--cream);
-  background: var(--cream);
-  color: var(--wine);
+  border-color: var(--wine);
+  background: var(--wine);
+  color: var(--cream);
 }
 
 .gallery-list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: clamp(0.75rem, 1.6vw, 1.5rem);
-  margin: clamp(1.5rem, 4vw, 3.5rem) 0 1.5rem;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  max-width: 1060px;
+  margin: clamp(1.5rem, 3vw, 2.5rem) auto 0;
+  padding-bottom: 1.5rem;
 }
 
-/* every second column sits lower, as on a magazine spread */
+/* every second column sits a little lower, as on a magazine spread */
 .gallery-list li:nth-child(even) {
-  transform: translateY(2.5rem);
+  transform: translateY(1.5rem);
 }
 
-.gallery-list li {
+.gallery-card {
+  position: relative;
+  display: block;
+  width: 100%;
   overflow: hidden;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--cream);
+  box-shadow: 0 6px 18px var(--shadow);
+  cursor: pointer;
+  transition:
+    transform var(--slow) var(--ease),
+    box-shadow var(--slow) var(--ease),
+    opacity var(--slow) var(--ease);
 }
 
-.gallery-list img {
+/* thin rose frame that appears over the photo */
+.gallery-card::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--rose);
+  border-radius: calc(var(--radius) - 6px);
+  opacity: 0;
+  transition: opacity var(--slow) var(--ease);
+}
+
+.gallery-card img {
   width: 100%;
   height: auto;
   aspect-ratio: 3 / 4;
   object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.8s var(--ease);
 }
 
-.gallery-list li:hover img {
-  transform: scale(1.04);
+.gallery-card:focus-visible {
+  outline-color: var(--wine);
+  transform: translateY(-8px);
+  box-shadow: 0 22px 40px var(--shadow-lifted);
 }
 
-.gallery-section > .text-link {
-  margin-top: 2.5rem;
+.gallery-card:focus-visible::after {
+  opacity: 1;
+}
+
+.gallery-card:focus-visible img {
+  transform: scale(1.07);
+}
+
+@media (hover: hover) {
+  .gallery-list:has(.gallery-card:hover) .gallery-card:not(:hover, :focus-visible) {
+    opacity: 0.88;
+  }
+
+  .gallery-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 22px 40px var(--shadow-lifted);
+  }
+
+  .gallery-card:hover::after {
+    opacity: 1;
+  }
+
+  .gallery-card:hover img {
+    transform: scale(1.07);
+  }
+}
+
+.gallery-card:active {
+  transform: scale(0.98);
+}
+
+.gallery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 2rem;
+  margin-top: 1.25rem;
+}
+
+.gallery-more {
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: 600 1rem 'Inter', sans-serif;
+  cursor: pointer;
+}
+
+/* Photo window */
+.lightbox {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-height: 100%;
+  padding: 0.75rem var(--gutter) 1rem;
+  border: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: transparent;
+  color: var(--cream);
+}
+
+.lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  animation: fade-in var(--slow) var(--ease);
+}
+
+.lightbox::backdrop {
+  background: color-mix(in srgb, var(--wine) 97%, transparent);
+}
+
+.lightbox-bar,
+.lightbox-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.lightbox-controls {
+  justify-content: center;
+}
+
+.lightbox-button {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--cream) 45%, transparent);
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: 600 1rem 'Inter', sans-serif;
+  cursor: pointer;
+}
+
+.lightbox-arrow {
+  padding: 0 0 0.25rem;
+  font-size: 1.9rem;
+  font-weight: 300;
+}
+
+.lightbox-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.lightbox-stage img {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 720px);
+  max-height: 100%;
+  margin: auto;
+  object-fit: contain;
+  border-radius: var(--radius);
+  animation: fade-in var(--slow) var(--ease);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }
 
 /* Reviews */
 .testimonials-section {
   padding: var(--section) var(--gutter);
-  overflow-x: hidden;
+  overflow-x: clip;
   background: var(--rose);
 }
 
@@ -549,23 +722,24 @@ h3 {
 
 .t-viewport {
   position: relative;
-  transition: height 0.35s ease;
 }
 
 .t-track {
   display: flex;
-  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform var(--slow) var(--ease);
 }
 
 .t-panel {
   display: grid;
+  /* the block is as tall as the tallest slide, so turning slides never moves the page */
+  align-content: start;
   flex: 0 0 100%;
   max-width: 100%;
 }
 
 .t-panel[inert] {
   visibility: hidden;
-  transition: visibility 0s 0.9s;
+  transition: visibility 0s var(--slow);
 }
 
 .t-grid {
@@ -766,7 +940,7 @@ h3 {
   color: var(--wine);
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.25s;
+  transition: background-color var(--fast) var(--ease);
 }
 
 .book-btn:hover {
@@ -906,6 +1080,11 @@ h3 {
 }
 
 @media (max-width: 768px) {
+  section[id],
+  footer[id] {
+    scroll-margin-top: 4rem;
+  }
+
   .header {
     padding-block: 0.6rem;
   }
@@ -1013,10 +1192,6 @@ h3 {
     content: "−";
   }
 
-  .price-group p {
-    margin: 0 0 0.75rem;
-  }
-
   .price-list li {
     grid-template-columns: minmax(0, 1fr) auto;
     padding: 0.5rem 0;
@@ -1052,9 +1227,10 @@ h3 {
 
   .gallery-list {
     display: flex;
-    gap: 0.75rem;
-    margin-bottom: 0.75rem;
-    padding: 0 var(--gutter);
+    gap: 0.9rem;
+    margin-top: 1rem;
+    /* room for the shadows inside the scrolling row */
+    padding: 0.75rem var(--gutter) 1.75rem;
     overflow-x: auto;
     scroll-padding: 0 var(--gutter);
     scroll-snap-type: x proximity;
@@ -1069,7 +1245,7 @@ h3 {
     transform: none;
   }
 
-  .gallery-section > .text-link {
+  .gallery-actions {
     margin-top: 0;
   }
 
@@ -1155,6 +1331,25 @@ h3 {
 
   .studio-facts {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Sections come in softly while scrolling. Only the content moves: backgrounds and the bottles picture stay still */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main > section:not(.hero-section) > *,
+    .footer-content {
+      animation: reveal var(--ease) both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 16rem;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0.35;
+    transform: translateY(var(--reveal-shift));
   }
 }
 

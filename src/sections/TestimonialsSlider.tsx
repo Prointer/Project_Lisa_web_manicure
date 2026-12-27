@@ -36,9 +36,8 @@ export default function TestimonialsSlider({
 
   const [position, setIdx] = useState(0);
   const idx = slides.length ? position % slides.length : 0;
-  const viewportRef = useRef<HTMLDivElement | null>(null);
-  const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const [viewportH, setViewportH] = useState<number | undefined>(undefined);
+  // розгорнуті відгуки згортаються при зміні слайда, щоб висота блоку не лишалась великою
+  const [openReviews, setOpenReviews] = useState<string[]>([]);
 
   // авто-переключение: пауза при наведении и фокусе, стоп после ручного выбора
   const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
@@ -47,6 +46,7 @@ export default function TestimonialsSlider({
   const isRotating = !prefersReducedMotion && !isPaused && !isManual;
   const showSlide = (next: number) => {
     setIsManual(true);
+    setOpenReviews([]);
     setIdx((next + slides.length) % slides.length);
   };
 
@@ -57,18 +57,6 @@ export default function TestimonialsSlider({
     }, intervalMs);
     return () => clearInterval(t);
   }, [isRotating, slides.length, intervalMs]);
-
-  // измеряем высоту текущего слайда и фиксируем высоту вьюпорта
-  useEffect(() => {
-    const node = panelRefs.current[idx];
-    if (!node) return;
-    const apply = () => setViewportH(node.offsetHeight);
-    apply();
-    // авто-подстройка при ресайзе/изменении шрифтов
-    const ro = new ResizeObserver(apply);
-    ro.observe(node);
-    return () => ro.disconnect();
-  }, [idx, slides]);
 
   const trackStyle = useMemo(
     () => ({ transform: `translateX(-${idx * 100}%)` }),
@@ -120,8 +108,6 @@ const onTouchEnd = (e: React.TouchEvent) => {
 
       <div
         className="t-viewport"
-        ref={viewportRef}
-        style={viewportH ? { height: viewportH } : undefined}
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
         onFocus={() => setIsPaused(true)}
@@ -134,7 +120,6 @@ const onTouchEnd = (e: React.TouchEvent) => {
             <div
               className="t-panel fade-slide"
               key={`panel-${i}`}
-              ref={(el) => { panelRefs.current[i] = el; }}
               role="group"
               inert={i !== idx}
               aria-label={`Slajd ${i + 1} z ${slides.length}`}
@@ -143,7 +128,17 @@ const onTouchEnd = (e: React.TouchEvent) => {
                 {group.map((r, k) => (
                   <article className="t-card" key={`card-${i}-${k}`}>
                     <div className="t-body">
-                      <ReviewText text={r.text} author={r.author} onExpand={() => setIsManual(true)} />
+                      <ReviewText
+                        text={r.text}
+                        author={r.author}
+                        isOpen={openReviews.includes(r.author)}
+                        onToggle={() => {
+                          setIsManual(true);
+                          setOpenReviews((open) =>
+                            open.includes(r.author) ? open.filter((a) => a !== r.author) : [...open, r.author]
+                          );
+                        }}
+                      />
                     </div>
 
                     <div className="t-footer">
@@ -184,8 +179,7 @@ const onTouchEnd = (e: React.TouchEvent) => {
 
 const LONG_TEXT = 200; // дальше карточка заметно выше остальных
 
-function ReviewText({ text, author, onExpand }: { text: string; author: string; onExpand: () => void }) {
-  const [isOpen, setIsOpen] = useState(false);
+function ReviewText({ text, author, isOpen, onToggle }: { text: string; author: string; isOpen: boolean; onToggle: () => void }) {
   const isLong = text.length > LONG_TEXT;
 
   return (
@@ -197,7 +191,7 @@ function ReviewText({ text, author, onExpand }: { text: string; author: string; 
           className="t-more"
           aria-expanded={isOpen}
           aria-label={`${isOpen ? "Zwiń" : "Czytaj całość"}: ${author}`}
-          onClick={() => { setIsOpen(!isOpen); onExpand(); }}
+          onClick={onToggle}
         >
           {isOpen ? "Zwiń" : "Czytaj całość"}
         </button>

@@ -23,15 +23,11 @@ const PriceGroup: React.FC<PriceGroupProps> = ({ group, isCollapsible, isOpen })
   return isCollapsible ? (
     <details className="price-group" open={isOpen}>
       <summary><h3>{group.title}</h3></summary>
-      <p>{group.description}</p>
       {list}
     </details>
   ) : (
     <div className="price-group">
-      <div>
-        <h3>{group.title}</h3>
-        <p>{group.description}</p>
-      </div>
+      <h3>{group.title}</h3>
       {list}
     </div>
   );
