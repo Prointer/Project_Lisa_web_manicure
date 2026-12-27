@@ -1,0 +1,50 @@
+[
+  {
+    "author": "Kasia N.",
+    "handle": "@kasia_nails",
+    "avatar": "/avatars/kasia.jpg",
+    "rating": 5,
+    "text": "Profesjonalnie i bardzo estetycznie. Hybryda trzymała się idealnie!",
+    "date": "2025-06-21"
+  },
+  {
+    "author": "Anna K.",
+    "handle": "@annak",
+    "avatar": "/avatars/anna.jpg",
+    "rating": 5,
+    "text": "Świetna atmosfera i piękny efekt ombre. Bardzo polecam.",
+    "date": "2025-07-05"
+  },
+  {
+    "author": "Marta P.",
+    "handle": "@martap",
+    "avatar": "/avatars/marta.jpg",
+    "rating": 4,
+    "text": "Szybko i dokładnie. Wrócę na pedicure!",
+    "date": "2025-07-14"
+  },
+  {
+    "author": "Olga Z.",
+    "handle": "@olga_z",
+    "avatar": "/avatars/olga.jpg",
+    "rating": 5,
+    "text": "Piękne, delikatne zdobienia. Dokładność 10/10.",
+    "date": "2025-07-28"
+  },
+  {
+    "author": "Julia R.",
+    "handle": "@juliar",
+    "avatar": "/avatars/julia.jpg",
+    "rating": 5,
+    "text": "Najlepszy french w Ząbkach. Rezerwuję kolejną wizytę!",
+    "date": "2025-08-01"
+  },
+  {
+    "author": "Magda L.",
+    "handle": "@magda.l",
+    "avatar": "/avatars/magda.jpg",
+    "rating": 5,
+    "text": "Czysto, miło i bardzo starannie. Idealny kształt paznokci.",
+    "date": "2025-08-08"
+  }
+]

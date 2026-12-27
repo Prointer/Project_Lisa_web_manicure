@@ -25,6 +25,7 @@ const ArtistCard: React.FC<CardProps> = ({
         target="_blank"
         rel="noopener noreferrer"
         className="book-btn"
+        aria-label={`Zapisz się: ${name}`}
       >
         Zapisz się
       </a>
@@ -34,6 +35,7 @@ const ArtistCard: React.FC<CardProps> = ({
         target="_blank"
         rel="noopener noreferrer"
         className="instagram-icon"
+        aria-label="Instagram LA Studio Nails"
       >
         {icon}
       </a>

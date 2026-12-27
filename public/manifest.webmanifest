@@ -1,0 +1,21 @@
+{
+  "name": "LA Studio Nails",
+  "short_name": "LA Nails",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fde7e9",
+  "theme_color": "#fde7e9",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

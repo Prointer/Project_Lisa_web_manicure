@@ -1,67 +1,49 @@
 import React from 'react'
 import Button from '../components/Button'
+import { BOOKING_URL } from '../data/studio'
+import { asset } from '../utils/asset'
+
+const PHOTOS = [
+  { id: 1, height: 853 },
+  { id: 2, height: 853 },
+  { id: 3, height: 853 },
+  { id: 4, height: 853 },
+  { id: 5, height: 853 },
+  { id: 6, height: 853 },
+  { id: 7, height: 812 },
+  { id: 8, height: 820 },
+  { id: 9, height: 960 },
+]
 
 const HeroSection: React.FC = () => {
   return (
-    <section className="hero-section reveal delay-1">
+    <section className="hero-section">
       <div className="hero-left">
         <h1>Tworzymy wyjątkowe stylizacje paznokci</h1>
-        <h2>W naszym studio każdy detal ma znaczenie — bo wiemy, że kobieta to sztuka w ruchu.</h2>
-        <p>Book your appointment now</p>
-        <Button onClick={() => { /* scroll to booking */ }}>
-          Book Now
-        </Button>
+        <p className="hero-lead">W naszym studio każdy detal ma znaczenie — bo wiemy, że kobieta to sztuka w ruchu.</p>
+        <p>Zarezerwuj termin online przez Booksy</p>
+        <Button href={BOOKING_URL}>Umów wizytę</Button>
+        <a className="hero-rating" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">★</span> 5,0 w Booksy · ponad 500 opinii
+        </a>
       </div>
       <div className="hero-right">
-        <div className="background-text">NAILS</div>
+        <div className="background-text" aria-hidden="true">NAILS</div>
           <div className="portfolio-grid">
-            <div className="grid-item">
-              <picture>
-                <source srcSet="/photo_1_1200.webp" media="(min-width: 1024px)" type="image/webp" />
-                <source srcSet="/photo_1_768.webp" media="(max-width: 1023px)" type="image/webp" />
-                <img src="/photo_1.jpg" alt="Gallery image" width="1600" height="900" />
-              </picture>
+            {PHOTOS.map(({ id, height }) => (
+              <div className="grid-item" key={id}>
+                <img
+                  src={asset(`photo_${id}_640.webp`)}
+                  srcSet={`${asset(`photo_${id}_360.webp`)} 360w, ${asset(`photo_${id}_640.webp`)} 640w`}
+                  sizes="(min-width: 1441px) 17vw, 160px"
+                  alt={`Stylizacja paznokci w LA Studio Nails, zdjęcie ${id}`}
+                  width="640"
+                  height={height}
+                  loading={id > 4 ? 'lazy' : 'eager'}
+                  decoding="async"
+                />
               </div>
-            <div className="grid-item"><picture>
-                <source srcSet="/photo_2_1200.webp" media="(min-width: 1024px)" type="image/webp" />
-                <source srcSet="/photo_2_768.webp" media="(max-width: 1023px)" type="image/webp" />
-                <img src="/photo_2.jpg" alt="Gallery image" width="1600" height="900" />
-              </picture></div>
-            <div className="grid-item"><picture>
-                <source srcSet="/photo_3_1200.webp" media="(min-width: 1024px)" type="image/webp" />
-                <source srcSet="/photo_3_768.webp" media="(max-width: 1023px)" type="image/webp" />
-                <img src="/photo_3.jpg" alt="Gallery image" width="1600" height="900" />
-              </picture></div>
-            <div className="grid-item"><picture>
-                <source srcSet="/photo_4_1200.webp" media="(min-width: 1024px)" type="image/webp" />
-                <source srcSet="/photo_4_768.webp" media="(max-width: 1023px)" type="image/webp" />
-                <img src="/photo_4.jpg" alt="Gallery image" width="1600" height="900" />
-              </picture></div>
-            <div className="grid-item"><picture>
-                <source srcSet="/photo_5_1200.webp" media="(min-width: 1024px)" type="image/webp" />
-                <source srcSet="/photo_5_768.webp" media="(max-width: 1023px)" type="image/webp" />
-                <img src="/photo_5.jpg" alt="Gallery image" width="1600" height="900" />
-              </picture></div>
-            <div className="grid-item"><picture>
-                <source srcSet="/photo_6_1200.webp" media="(min-width: 1024px)" type="image/webp" />
-                <source srcSet="/photo_6_768.webp" media="(max-width: 1023px)" type="image/webp" />
-                <img src="/photo_6.jpg" alt="Gallery image" width="1600" height="900" />
-              </picture></div>
-            <div className="grid-item"><picture>
-                <source srcSet="/photo_7_1200.webp" media="(min-width: 1024px)" type="image/webp" />
-                <source srcSet="/photo_7_768.webp" media="(max-width: 1023px)" type="image/webp" />
-                <img src="/photo_7.jpg" alt="Gallery image" width="1600" height="900" />
-              </picture></div>
-            <div className="grid-item"><picture>
-                <source srcSet="/photo_8_1200.webp" media="(min-width: 1024px)" type="image/webp" />
-                <source srcSet="/photo_8_768.webp" media="(max-width: 1023px)" type="image/webp" />
-                <img src="/photo_8.jpg" alt="Gallery image" width="1600" height="900" />
-              </picture></div>
-            <div className="grid-item"><picture>
-                <source srcSet="/photo_9_1200.webp" media="(min-width: 1024px)" type="image/webp" />
-                <source srcSet="/photo_9_768.webp" media="(max-width: 1023px)" type="image/webp" />
-                <img src="/photo_9.jpg" alt="Gallery image" width="1600" height="900" />
-              </picture></div>
+            ))}
           </div>
       </div>
     </section>

@@ -1,0 +1,48 @@
+name: Preview on GitHub Pages
+
+# Tylko podgląd dla studia. Nie dotyka serwera ani domeny.
+on:
+  push:
+    branches: [improve-landing]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install deps & build
+        run: |
+          npm ci
+          npm run build -- --base=/${{ github.event.repository.name }}/
+
+      - name: Keep the preview out of search engines
+        run: |
+          sed -i 's/content="index,follow"/content="noindex,nofollow"/' dist/index.html
+          grep -q 'noindex,nofollow' dist/index.html
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
