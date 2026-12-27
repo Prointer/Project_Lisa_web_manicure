@@ -6,6 +6,6 @@ export const INSTAGRAM_URL = 'https://www.instagram.com/la_studio_nails_/'
 // Te same godziny są w danych NailSalon w index.html
 export const OPENING_HOURS = [
   { days: 'Poniedziałek–piątek', hours: '10:00–20:00' },
-  { days: 'Sobota', hours: '8:30–18:30' },
-  { days: 'Niedziela', hours: '10:00–20:00' },
+  { days: 'Sobota', hours: '8:30–15:30' },
+  { days: 'Niedziela', hours: 'Nieczynne' },
 ]

@@ -7,7 +7,7 @@ const InstagramIcon: React.FC = () => (
     height="28"
     viewBox="0 0 24 24"
     fill="none"
-    stroke="#E1306C"
+    stroke="currentColor"
     strokeWidth="2"
     strokeLinecap="round"
     strokeLinejoin="round"

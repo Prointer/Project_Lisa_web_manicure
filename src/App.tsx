@@ -2,6 +2,7 @@ import './App.css'
 import Header from './sections/Header'
 import HeroSection from './sections/HeroSection'
 import ServicesSection from './sections/ServicesSection'
+import GallerySection from './sections/GallerySection'
 
 import ArtistsSection from './sections/ArtistsSection'
 import Footer from './sections/Footer'
@@ -30,6 +31,7 @@ function App() {
       <main>
         <HeroSection />
         <ServicesSection />
+        <GallerySection />
         <TestimonialsSlider reviews={reviews} intervalMs={15000} />
         <SterilizationSection />
         <StudioSection />

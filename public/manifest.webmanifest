@@ -3,8 +3,8 @@
   "short_name": "LA Nails",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#fde7e9",
-  "theme_color": "#fde7e9",
+  "background_color": "#2c0a18",
+  "theme_color": "#2c0a18",
   "icons": [
     {
       "src": "icon-512.png",

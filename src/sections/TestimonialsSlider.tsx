@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react"
-import Avatar from "../components/Avatar"
 import { useMediaQuery } from "../hooks/useMediaQuery"
 
 export type Testimonial = {
@@ -11,7 +10,7 @@ export type Testimonial = {
 };
 
 type Props = {
-  reviews: Testimonial[];      // 3 отзыва на слайд, на телефоне 1
+  reviews: Testimonial[];      // 3 отзыва на слайд, на планшете 2, на телефоне 1
   intervalMs?: number;         // по умолчанию 15000
   googleReviewUrl?: string;    // ссылка на отзывы в Google
 };
@@ -24,7 +23,9 @@ export default function TestimonialsSlider({
   intervalMs = 15000,
   googleReviewUrl,
 }: Props) {
-  const perSlide = useMediaQuery("(max-width: 640px)") ? 1 : 3;
+  const isPhone = useMediaQuery("(max-width: 640px)");
+  const isTablet = useMediaQuery("(max-width: 1024px)");
+  const perSlide = isPhone ? 1 : isTablet ? 2 : 3;
   const slides = useMemo(() => {
     const groups: Testimonial[][] = [];
     for (let i = 0; i < reviews.length; i += perSlide) {
@@ -135,24 +136,17 @@ const onTouchEnd = (e: React.TouchEvent) => {
               key={`panel-${i}`}
               ref={(el) => { panelRefs.current[i] = el; }}
               role="group"
-              aria-hidden={i !== idx}
+              inert={i !== idx}
               aria-label={`Slajd ${i + 1} z ${slides.length}`}
             >
               <div className="t-grid">
                 {group.map((r, k) => (
                   <article className="t-card" key={`card-${i}-${k}`}>
                     <div className="t-body">
-                      <QuoteIcon />
-                      <p className="t-text">{r.text}</p>
+                      <ReviewText text={r.text} author={r.author} onExpand={() => setIsManual(true)} />
                     </div>
 
                     <div className="t-footer">
-                      <Avatar
-                        name={r.author}
-                        size={44}
-                        corner={22}
-                        className="t-avatar-svg"
-                      />
                       <div className="t-meta">
                         <strong className="t-author">{r.author}</strong>
                         <span className="t-source">Opinia z Google</span>
@@ -188,10 +182,26 @@ const onTouchEnd = (e: React.TouchEvent) => {
   );
 }
 
-function QuoteIcon() {
+const LONG_TEXT = 200; // дальше карточка заметно выше остальных
+
+function ReviewText({ text, author, onExpand }: { text: string; author: string; onExpand: () => void }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const isLong = text.length > LONG_TEXT;
+
   return (
-    <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" className="t-quote">
-      <path d="M9 11H6c0-3 2-5 5-6v2c-2 1-2 2-2 4zm9 0h-3c0-3 2-5 5-6v2c-2 1-2 2-2 4z" fill="currentColor" opacity="0.4"/>
-    </svg>
+    <>
+      <p className={isLong && !isOpen ? "t-text t-text-short" : "t-text"}>{text}</p>
+      {isLong && (
+        <button
+          type="button"
+          className="t-more"
+          aria-expanded={isOpen}
+          aria-label={`${isOpen ? "Zwiń" : "Czytaj całość"}: ${author}`}
+          onClick={() => { setIsOpen(!isOpen); onExpand(); }}
+        >
+          {isOpen ? "Zwiń" : "Czytaj całość"}
+        </button>
+      )}
+    </>
   );
 }
